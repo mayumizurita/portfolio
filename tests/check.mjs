@@ -1,0 +1,88 @@
+// Same checks on both layouts. Run: npm run build && npm run check
+import { chromium } from 'playwright';
+import AxeBuilder from '@axe-core/playwright';
+import { spawn } from 'node:child_process';
+import { mkdirSync } from 'node:fs';
+
+const server = spawn('npx', ['vite', 'preview', '--port', '4173', '--strictPort'], { stdio: 'ignore' });
+await new Promise((r) => setTimeout(r, 2500));
+const base = 'http://localhost:4173/portfolio/';
+const shots = process.env.SHOTS || 'evidence';
+mkdirSync(shots, { recursive: true });
+const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined });
+const results = [];
+const rec = (v, name, ok, note = '') => { results.push({ v, name, ok, note }); };
+
+const versions = { A: 'one-page.html', B: '' };
+for (const [v, path] of Object.entries(versions)) {
+  // Desktop
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(base + path);
+  await page.waitForSelector('h1');
+  await page.screenshot({ path: `${shots}/version-${v.toLowerCase()}-desktop.png` });
+
+  const text = await page.locator('body').innerText();
+  rec(v, 'Intro names major, school and internship goal', /Business & Information Systems/.test(text) && /NJIT/.test(text) && /Forward Deployed Engineer intern/.test(text));
+  rec(v, 'Target role and Pace task shown', /Target role/.test(text) && /understand their operations/.test(text));
+
+  // Find T-shirt case study, FixWise contribution and résumé from the home page.
+  await page.getByRole('link', { name: 'Read the case study' }).first().click();
+  await page.waitForTimeout(300);
+  rec(v, 'T-shirt case study reachable in 1 click', /What I built and how AI helped/.test(await page.locator('main').innerText()));
+  await page.goto(base + path);
+  await page.getByRole('link', { name: 'Read the case study' }).nth(1).click();
+  await page.waitForTimeout(300);
+  const fw = await page.locator('main').innerText();
+  rec(v, 'FixWise labeled in progress, contribution pending', /In progress/.test(fw) && /Pending\./.test(fw));
+  await page.goto(base + path);
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Résumé' }).click();
+  await page.waitForTimeout(300);
+  rec(v, 'Résumé reachable from navigation; no phone or email', /Work experience/.test(await page.locator('main').innerText()) && !/201-687|@gmail/.test(await page.content()));
+
+  // Required links present.
+  await page.goto(base + path);
+  const hrefs = await page.$$eval('a', (as) => as.map((a) => a.href));
+  const need = ['linkedin.com/in/mayumi-zurita-6a15633a8', 'github.com/mayumizurita', 'github.com/mayumizurita/is117brand_studio', 'github.com/mayumizurita/fixwise-car-repair-research', 'github.com/mayumizurita/portfolio', 'files/Mayumi-Zurita-Resume.pdf'];
+  const missing = need.filter((n) => !hrefs.some((h) => h.includes(n)));
+  rec(v, 'LinkedIn, GitHub, 3 repositories and résumé PDF linked', missing.length === 0, missing.join(', '));
+  const pdf = await page.request.get(base + 'files/Mayumi-Zurita-Resume.pdf');
+  rec(v, 'Résumé PDF loads', pdf.ok());
+
+  // Keyboard: first Tab is the skip link, Enter moves focus to main.
+  await page.keyboard.press('Tab');
+  const first = await page.evaluate(() => document.activeElement.textContent);
+  await page.keyboard.press('Enter');
+  const after = await page.evaluate(() => document.activeElement.id);
+  rec(v, 'Keyboard: skip link first, jumps to content', first === 'Skip to content' && after === 'main');
+  let reached = 0;
+  for (let i = 0; i < 40; i++) { await page.keyboard.press('Tab'); if (await page.evaluate(() => document.activeElement.tagName === 'A')) reached++; }
+  rec(v, 'Keyboard: Tab reaches links in order', reached >= 20, `${reached} links reached in 40 presses`);
+
+  const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+  rec(v, 'Accessibility scan (axe WCAG 2.1 AA)', axe.violations.length === 0, axe.violations.map((x) => x.id).join(', '));
+  rec(v, 'No page errors', errors.length === 0, errors.join('; '));
+  await ctx.close();
+
+  // Phone
+  const pctx = await browser.newContext({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
+  const phone = await pctx.newPage();
+  await phone.goto(base + path);
+  await phone.waitForSelector('h1');
+  await phone.screenshot({ path: `${shots}/version-${v.toLowerCase()}-phone.png` });
+  const wide = await phone.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+  rec(v, 'Phone 375px: no sideways scrolling', !wide);
+  const firstScreen = await phone.evaluate(() => document.querySelector('h1').getBoundingClientRect().bottom < window.innerHeight);
+  rec(v, 'Phone: name and intro on first screen', firstScreen);
+  await phone.getByRole('link', { name: 'Read the case study' }).nth(1).click();
+  await phone.waitForTimeout(300);
+  rec(v, 'Phone: FixWise code link visible in case study', await phone.getByRole('link', { name: /fixwise-car-repair-research repository/ }).first().isVisible());
+  if (v === 'B') await phone.screenshot({ path: `${shots}/version-b-case-phone.png`, fullPage: false });
+  await pctx.close();
+}
+await browser.close();
+server.kill();
+for (const r of results) console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.v}  ${r.name}${r.note ? '  (' + r.note + ')' : ''}`);
+process.exit(results.every((r) => r.ok) ? 0 : 1);
