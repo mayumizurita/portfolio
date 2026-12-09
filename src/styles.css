@@ -121,10 +121,11 @@ figcaption { font-size: 0.85rem; color: var(--gray); margin-top: 8px; }
 .entry li { margin-bottom: 4px; }
 
 /* Contact and footer */
-.contact { text-align: center; }
-.contact .lead { margin: 0 auto; }
-.contact .actions { justify-content: center; }
-.contact > h2 { margin-bottom: 16px; }
+.contact > h2 { font-size: clamp(2.4rem, 5vw, 3.4rem); margin-bottom: 28px; }
+.contact-lines { max-width: 58ch; }
+.contact-lines p { font-size: 1.2rem; color: var(--navy-soft); margin-bottom: 18px; }
+.contact-lines a { font-weight: 600; }
+.small-note { font-size: 0.9rem; margin-top: 28px; }
 .site-footer { border-top: 1px solid var(--line); padding: 36px 0 44px; font-size: 0.9rem; }
 .site-footer p { margin: 4px 0; }
 

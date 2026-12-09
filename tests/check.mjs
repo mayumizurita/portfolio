@@ -52,6 +52,10 @@ for (const [v, path] of Object.entries(versions)) {
     rec(v, 'Header Projects opens a projects page; FixWise opens from it', h1 === 'Projects' && /FixWise/.test(await page.locator('h1').innerText()));
   }
 
+  await page.goto(base + path);
+  const ct = await page.locator('#contact-title').innerText();
+  rec(v, 'Get in touch section links to LinkedIn and GitHub issues', ct === 'Get in touch.' && (await page.locator('.contact a[href*="linkedin.com"]').count()) === 1 && (await page.locator('.contact a[href$="/issues/new"]').count()) === 1);
+
   // Required links present.
   await page.goto(base + path);
   const hrefs = await page.$$eval('a', (as) => as.map((a) => a.href));

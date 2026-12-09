@@ -187,12 +187,13 @@ export function Resume({ headingLevel = 1 }) {
 export function Contact() {
   return (
     <section className="section contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Let’s talk.</h2>
-      <p className="lead">The best way to reach me is a message on LinkedIn.</p>
-      <div className="actions">
-        <a className="button" href={links.linkedin}><Icon name="linkedin" /> Message me on LinkedIn</a>
-        <a className="button ghost" href={links.github}><Icon name="github" /> GitHub</a>
+      <p className="label">Contact</p>
+      <h2 id="contact-title">Get in touch.</h2>
+      <div className="contact-lines">
+        <p>Hiring for a summer internship? I’d like to hear about your team and the customers you work with. <a href={links.linkedin}>Message me on LinkedIn</a>.</p>
+        <p>Spotted something broken on one of my sites, or have feedback on a project? <a href={links.portfolioRepo + '/issues/new'}>Open an issue on GitHub</a>.</p>
       </div>
+      <p className="muted small-note">Issues are public on GitHub and need a sign-in. Please don’t post personal contact details there.</p>
     </section>
   );
 }
