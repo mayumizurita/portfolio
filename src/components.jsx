@@ -107,7 +107,7 @@ export function ProjectRow({ project, href, flip }) {
   );
 }
 
-export function Work({ hrefFor, headingLevel = 2, title = 'My Projects' }) {
+export function Work({ hrefFor, headingLevel = 2, title = 'Featured Projects' }) {
   const H = `h${headingLevel}`;
   return (
     <section className="section" aria-labelledby="work-title">
