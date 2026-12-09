@@ -54,7 +54,7 @@ export function Hero({ workHref }) {
       </div>
       <div className="photo-slot">
         {person.photo
-          ? <img src={person.photo} alt={`Portrait of ${person.name}`} />
+          ? <img src={person.photo} alt={`Headshot of ${person.name}`} width="260" height="260" />
           : <div className="photo-placeholder" role="img" aria-label="Photo coming soon"><span>MZ</span></div>}
       </div>
     </section>

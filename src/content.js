@@ -7,7 +7,7 @@ export const person = {
   name: 'Mayumi Zurita',
   tagline: 'NJIT · Business & Information Systems · Class of 2029',
   intro: 'Business & Information Systems student at NJIT, building software for real business problems.',
-  photo: null, // Add a photo later: put it in public/img/ and set `${base}img/mayumi.jpg`
+  photo: `${base}img/mayumi.webp`,
   target: {
     role: 'Forward Deployed Engineer intern at Pace',
     task: 'work with customers to understand their operations',
