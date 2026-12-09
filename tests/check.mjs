@@ -25,22 +25,22 @@ for (const [v, path] of Object.entries(versions)) {
   await page.screenshot({ path: `${shots}/version-${v.toLowerCase()}-desktop.png` });
 
   const text = await page.locator('body').innerText();
-  rec(v, 'Intro names major, school and internship goal', /Business & Information Systems/.test(text) && /NJIT/.test(text) && /Forward Deployed Engineer intern/.test(text));
-  rec(v, 'Target role and Pace task shown', /Target role/.test(text) && /understand their operations/.test(text));
+  rec(v, 'Intro names major, school and class year', /Business & Information Systems/.test(text) && /NJIT/.test(text) && /Class of 2029/.test(text));
+  rec(v, 'Target role and Pace task shown', /Forward Deployed Engineer intern at Pace/.test(text) && /understand their operations/.test(text));
 
   // Find T-shirt case study, FixWise contribution and résumé from the home page.
   await page.getByRole('link', { name: 'Read the case study' }).first().click();
   await page.waitForTimeout(300);
-  rec(v, 'T-shirt case study reachable in 1 click', /What I built and how AI helped/.test(await page.locator('main').innerText()));
+  rec(v, 'T-shirt case study reachable in 1 click', /My part/i.test(await page.locator('main').innerText()));
   await page.goto(base + path);
   await page.getByRole('link', { name: 'Read the case study' }).nth(1).click();
   await page.waitForTimeout(300);
   const fw = await page.locator('main').innerText();
-  rec(v, 'FixWise labeled in progress, contribution pending', /In progress/.test(fw) && /Pending\./.test(fw));
+  rec(v, 'FixWise labeled in progress, my part coming soon', /In progress/.test(fw) && /Coming soon/.test(fw));
   await page.goto(base + path);
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Résumé' }).click();
   await page.waitForTimeout(300);
-  rec(v, 'Résumé reachable from navigation; no phone or email', /Work experience/.test(await page.locator('main').innerText()) && !/201-687|@gmail/.test(await page.content()));
+  rec(v, 'Résumé reachable from navigation; no phone or email', /Work experience/i.test(await page.locator('main').innerText()) && !/201-687|@gmail/.test(await page.content()));
 
   // Required links present.
   await page.goto(base + path);
@@ -78,7 +78,7 @@ for (const [v, path] of Object.entries(versions)) {
   rec(v, 'Phone: name and intro on first screen', firstScreen);
   await phone.getByRole('link', { name: 'Read the case study' }).nth(1).click();
   await phone.waitForTimeout(300);
-  rec(v, 'Phone: FixWise code link visible in case study', await phone.getByRole('link', { name: /fixwise-car-repair-research repository/ }).first().isVisible());
+  rec(v, 'Phone: FixWise code link visible in case study', await phone.getByRole('link', { name: /Current version \(repository\)/ }).first().isVisible());
   if (v === 'B') await phone.screenshot({ path: `${shots}/version-b-case-phone.png`, fullPage: false });
   await pctx.close();
 }

@@ -1,4 +1,4 @@
-import { person, links, projects, resume, about, aboutSite } from './content.js';
+import { person, links, projects, resume, about } from './content.js';
 
 const icons = {
   linkedin: <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.95 1.32-1.95 2.7V21h-4z" />,
@@ -10,16 +10,6 @@ export function Icon({ name }) {
   return <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{icons[name]}</svg>;
 }
 
-export function QuickLinks() {
-  return (
-    <ul className="quick-links" aria-label="Profiles and résumé">
-      <li><a href={links.linkedin}><Icon name="linkedin" /><span>LinkedIn</span></a></li>
-      <li><a href={links.github}><Icon name="github" /><span>GitHub</span></a></li>
-      <li><a href={links.resumePdf}><Icon name="resume" /><span>Résumé</span></a></li>
-    </ul>
-  );
-}
-
 export function SkipLink() {
   return <a className="skip" href="#main">Skip to content</a>;
 }
@@ -28,10 +18,7 @@ export function Header({ nav }) {
   return (
     <header className="site-header">
       <div className="wrap header-row">
-        <a className="brand" href={nav[0].href}>{person.name}<span className="brand-sub">Business &amp; Information Systems · NJIT</span></a>
-        <QuickLinks />
-      </div>
-      <div className="wrap">
+        <a className="brand" href={nav[0].href}>Mayumi Zurita<span className="dot">.</span></a>
         <nav aria-label="Main">
           <ul>
             {nav.map((n) => (
@@ -39,22 +26,26 @@ export function Header({ nav }) {
             ))}
           </ul>
         </nav>
+        <ul className="quick-links" aria-label="Profiles and résumé">
+          <li><a href={links.linkedin} aria-label="LinkedIn"><Icon name="linkedin" /></a></li>
+          <li><a href={links.github} aria-label="GitHub"><Icon name="github" /></a></li>
+          <li><a href={links.resumePdf} aria-label="Résumé (PDF)"><Icon name="resume" /></a></li>
+        </ul>
       </div>
     </header>
   );
 }
 
-export function Intro({ headingLevel = 1 }) {
-  const H = `h${headingLevel}`;
+export function Hero({ workHref }) {
   return (
-    <section className="intro" aria-labelledby="intro-title">
-      <div className="intro-text">
-        <p className="eyebrow">{person.study}</p>
-        <H id="intro-title">{person.name}</H>
+    <section className="hero" aria-labelledby="hero-title">
+      <div>
+        <p className="eyebrow">{person.tagline}</p>
+        <h1 id="hero-title">{person.name}</h1>
         <p className="lead">{person.intro}</p>
         <div className="actions">
-          <a className="button" href={links.linkedin}><Icon name="linkedin" /> Connect on LinkedIn</a>
-          <a className="button secondary" href={links.resumePdf}><Icon name="resume" /> Résumé (PDF)</a>
+          <a className="button" href={workHref}>See my work</a>
+          <a className="button ghost" href={links.resumePdf}><Icon name="resume" /> Résumé</a>
         </div>
       </div>
       <div className="photo-slot">
@@ -66,59 +57,24 @@ export function Intro({ headingLevel = 1 }) {
   );
 }
 
-export function QuickFacts() {
-  return (
-    <dl className="facts">
-      {person.facts.map((f) => (<div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>))}
-    </dl>
-  );
-}
-
-export function AboutMe({ headingLevel = 2 }) {
-  const H = `h${headingLevel}`;
-  return (
-    <section className="about" aria-labelledby="about-title">
-      <H id="about-title">About me</H>
-      <div className="about-grid">
-        <div>{about.paragraphs.map((t) => <p key={t}>{t}</p>)}
-          <ul className="link-list inline"><li><a href={links.linkedin}>LinkedIn</a></li><li><a href={links.github}>GitHub</a></li><li><a href={links.resumePdf}>Résumé (PDF)</a></li></ul>
-        </div>
-        {about.images.map((im) => (
-          <figure key={im.src}><img src={im.src} alt={im.alt} loading="lazy" /><figcaption>{im.caption}</figcaption></figure>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-export function TargetRole() {
-  const t = person.target;
-  return (
-    <section className="panel" aria-labelledby="target-title">
-      <h2 id="target-title">Target role</h2>
-      <p><strong>{t.role}</strong> · <a href={t.url}>Employer posting</a></p>
-      <p>A task from the posting that shaped this site: {t.task}</p>
-      <p>{t.effect}</p>
-    </section>
-  );
-}
-
 export function Status({ project }) {
   return <span className={`status ${project.statusTone}`}>{project.status}</span>;
 }
 
-// A component: one card design reused for every project.
-export function ProjectCard({ project, href }) {
+// A component: one project row design reused for every project.
+export function ProjectRow({ project, href, flip }) {
   return (
-    <article className="card">
-      {project.image && <img src={project.image.src} alt={project.image.alt} loading="lazy" />}
-      <div className="card-body">
-        <p className="kind">{project.kind}</p>
+    <article className={`project-row${flip ? ' flip' : ''}`}>
+      <a className="project-image" href={href || project.links[0].href} tabIndex={-1} aria-hidden="true">
+        <img src={project.image.src} alt="" loading="lazy" />
+      </a>
+      <div className="project-text">
+        <p className="meta">{project.kind} · <Status project={project} /></p>
         <h3>{href ? <a href={href}>{project.title}</a> : project.title}</h3>
-        <Status project={project} />
+        <p className="subtitle">{project.subtitle}</p>
         <p>{project.summary}</p>
-        <ul className="link-list">
-          {href && <li><a href={href}>Read the case study</a></li>}
+        <ul className="link-row">
+          {href && <li><a className="strong" href={href}>Read the case study</a></li>}
           {project.links.map((l) => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}
         </ul>
       </div>
@@ -126,24 +82,41 @@ export function ProjectCard({ project, href }) {
   );
 }
 
-export function ProjectGrid({ hrefFor, resumeHref }) {
+export function Work({ hrefFor }) {
   return (
-    <section aria-labelledby="projects-title">
-      <h2 id="projects-title">Explore my work</h2>
-      <p className="muted">Three course projects. Each case study starts with the customer, then shows what I built and how I checked it.</p>
-      <div className="grid">
-        {projects.map((p) => <ProjectCard key={p.id} project={p} href={hrefFor(p)} />)}
-      </div>
-      <p className="resume-strip"><Icon name="resume" /> <span>Want the short version? <a href={resumeHref}>Read my résumé</a> or <a href={links.resumePdf}>download the PDF</a>.</span></p>
+    <section className="section" aria-labelledby="work-title">
+      <h2 id="work-title">Selected work</h2>
+      {projects.map((p, i) => <ProjectRow key={p.id} project={p} href={hrefFor(p)} flip={i % 2 === 1} />)}
     </section>
   );
 }
 
-function BuiltVsAi({ built, ai }) {
+export function About({ headingLevel = 2 }) {
+  const H = `h${headingLevel}`;
+  const t = person.target;
   return (
-    <div className="two-col">
-      <div><h4>What I did</h4><ul>{built.map((b) => <li key={b}>{b}</li>)}</ul></div>
-      <div><h4>How AI helped</h4><ul>{ai.map((b) => <li key={b}>{b}</li>)}</ul></div>
+    <section className="section about" aria-labelledby="about-title">
+      <div>
+        <H id="about-title">About</H>
+        {about.paragraphs.map((p) => <p key={p} className="about-text">{p}</p>)}
+        <p className="target">
+          <span className="label">Aiming for</span>
+          <a href={t.url}>{t.role}</a>, a role where you {t.task}. That’s why each project here starts with the customer.
+        </p>
+      </div>
+      <figure>
+        <img src={about.image.src} alt={about.image.alt} />
+        <figcaption>{about.image.caption}</figcaption>
+      </figure>
+    </section>
+  );
+}
+
+function MeVsAi({ me, ai }) {
+  return (
+    <div className="me-ai">
+      <div><p className="label">Me</p><ul>{me.map((b) => <li key={b}>{b}</li>)}</ul></div>
+      <div><p className="label">AI</p><ul>{ai.map((b) => <li key={b}>{b}</li>)}</ul></div>
     </div>
   );
 }
@@ -153,49 +126,40 @@ export function CaseStudy({ project, headingLevel = 1 }) {
   const S = `h${headingLevel + 1}`;
   return (
     <article className="case" aria-labelledby={`${project.id}-title`}>
-      <p className="kind">{project.kind}</p>
-      <H id={`${project.id}-title`}>{project.title}</H>
-      <Status project={project} />
-      <p className="lead">{project.summary}</p>
-      <ul className="link-list inline">
-        {project.links.map((l) => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}
-      </ul>
-      {project.image && <img className="shot" src={project.image.src} alt={project.image.alt} loading="lazy" />}
+      <header className="case-head">
+        <p className="meta">{project.kind} · <Status project={project} /></p>
+        <H id={`${project.id}-title`}>{project.title}</H>
+        <p className="subtitle big">{project.subtitle}</p>
+        <ul className="link-row">
+          {[...project.links, ...project.moreLinks].map((l) => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </header>
+      <img className="case-hero" src={project.image.src} alt={project.image.alt} loading="lazy" />
       {project.sections.map((s) => (
-        <section key={s.h}>
-          <S>{s.h}</S>
-          {s.p && s.p.map((t) => <p key={t}>{t}</p>)}
-          {s.gallery && (
-            <div className="gallery">{s.gallery.map((g) => (
-              <figure key={g.src}><img src={g.src} alt={g.alt} loading="lazy" /><figcaption>{g.caption}</figcaption></figure>
-            ))}</div>
-          )}
-          {s.p2 && s.p2.map((t) => <p key={t}>{t}</p>)}
-          {s.built && <BuiltVsAi built={s.built} ai={s.ai} />}
-          {s.pending && <p className="pending"><strong>Pending.</strong> {s.pending.replace(/^Pending: /, '')}</p>}
-          {s.image && <img className="shot" src={s.image.src} alt={s.image.alt} loading="lazy" />}
+        <section key={s.h} className="case-section">
+          <S className="label-heading">{s.h}</S>
+          <div>
+            {s.p && <p>{s.p}</p>}
+            {s.me && <MeVsAi me={s.me} ai={s.ai} />}
+            {s.pending && <p className="pending">{s.pending}</p>}
+            {s.gallery && (
+              <div className="gallery">{s.gallery.map((g) => (
+                <figure key={g.src}><img src={g.src} alt={g.alt} loading="lazy" /><figcaption>{g.caption}</figcaption></figure>
+              ))}</div>
+            )}
+            {s.image && <img className="inline-shot" src={s.image.src} alt={s.image.alt} loading="lazy" />}
+          </div>
         </section>
       ))}
     </article>
   );
 }
 
-export function AboutSite({ headingLevel = 2 }) {
-  const H = `h${headingLevel}`;
-  return (
-    <section className="panel" aria-labelledby="about-site-title">
-      <H id="about-site-title">How this site was made</H>
-      <BuiltVsAi built={aboutSite.built} ai={aboutSite.ai} />
-      <p>Process notes: <a href={links.researchSite}>research, plan and build record</a> · <a href={links.portfolioRepo}>this site’s code</a></p>
-    </section>
-  );
-}
-
 function Entry({ e }) {
   return (
     <div className="entry">
-      <p className="entry-top"><strong>{e.org}</strong> · {e.place}</p>
-      <p className="entry-role"><span>{e.role}</span><span>{e.dates}</span></p>
+      <p className="entry-top"><strong>{e.org}</strong> <span className="muted">· {e.place}</span></p>
+      <p className="entry-role"><span>{e.role}</span><span className="muted">{e.dates}</span></p>
       {e.bullets.length > 0 && <ul>{e.bullets.map((b) => <li key={b}>{b}</li>)}</ul>}
     </div>
   );
@@ -206,30 +170,27 @@ export function Resume({ headingLevel = 1 }) {
   const S = `h${headingLevel + 1}`;
   return (
     <section className="resume" aria-labelledby="resume-title">
-      <H id="resume-title">Résumé</H>
-      <p><a className="button" href={links.resumePdf}>Download PDF</a> <span className="muted">Draft · contact through LinkedIn</span></p>
-      <S>Education</S>{resume.education.map((e) => <Entry key={e.org} e={e} />)}
-      <S>Work experience</S>{resume.experience.map((e) => <Entry key={e.org} e={e} />)}
-      <S>Extracurriculars</S>{resume.extracurriculars.map((e) => <Entry key={e.org} e={e} />)}
-      <S>Skills</S><ul>{resume.skills.map((s) => <li key={s}>{s}</li>)}</ul>
+      <div className="resume-head">
+        <H id="resume-title">Résumé</H>
+        <a className="button" href={links.resumePdf}><Icon name="resume" /> Download PDF</a>
+      </div>
+      <S className="label-heading">Education</S>{resume.education.map((e) => <Entry key={e.org} e={e} />)}
+      <S className="label-heading">Work experience</S>{resume.experience.map((e) => <Entry key={e.org} e={e} />)}
+      <S className="label-heading">Extracurriculars</S>{resume.extracurriculars.map((e) => <Entry key={e.org} e={e} />)}
+      <S className="label-heading">Skills</S><ul>{resume.skills.map((s) => <li key={s}>{s}</li>)}</ul>
     </section>
   );
 }
 
-export function Contact({ headingLevel = 2 }) {
-  const H = `h${headingLevel}`;
+export function Contact() {
   return (
-    <section className="panel" aria-labelledby="contact-title">
-      <H id="contact-title">Contact and links</H>
-      <p>The best way to reach me is a LinkedIn message.</p>
-      <ul className="link-list">
-        <li><a href={links.linkedin}>LinkedIn: Mayumi Zurita</a></li>
-        <li><a href={links.github}>GitHub: mayumizurita</a></li>
-        <li><a href="https://github.com/mayumizurita/is117brand_studio">T-shirt store repository</a></li>
-        <li><a href="https://github.com/mayumizurita/fixwise-car-repair-research">FixWise group repository</a></li>
-        <li><a href={links.portfolioRepo}>Portfolio repository (this site)</a></li>
-        <li><a href={links.resumePdf}>Résumé (PDF)</a></li>
-      </ul>
+    <section className="section contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Let’s talk.</h2>
+      <p className="lead">The best way to reach me is a message on LinkedIn.</p>
+      <div className="actions">
+        <a className="button" href={links.linkedin}><Icon name="linkedin" /> Message me on LinkedIn</a>
+        <a className="button ghost" href={links.github}><Icon name="github" /> GitHub</a>
+      </div>
     </section>
   );
 }
@@ -237,8 +198,15 @@ export function Contact({ headingLevel = 2 }) {
 export function Footer({ other }) {
   return (
     <footer className="site-footer">
-      <div className="wrap">
-        <p>© 2026 {person.name} · Course projects for IS117 at NJIT, not employment. · <a href={links.portfolioRepo}>Source</a></p>
+      <div className="wrap footer-row">
+        <ul className="link-row small">
+          <li><a href={links.portfolioRepo}>Portfolio code</a></li>
+          <li><a href="https://github.com/mayumizurita/is117brand_studio">T-shirt store code</a></li>
+          <li><a href="https://github.com/mayumizurita/fixwise-car-repair-research">FixWise code</a></li>
+          <li><a href={links.buildRecord}>Process notes</a></li>
+          <li><a href={links.resumePdf}>Résumé (PDF)</a></li>
+        </ul>
+        <p className="muted">Course projects for IS117 at NJIT, not employment. Built with React; Claude (AI) helped write the code from my plan.</p>
         <p className="muted">{other}</p>
       </div>
     </footer>
