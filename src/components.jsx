@@ -47,6 +47,10 @@ export function Hero({ workHref }) {
           <a className="button" href={workHref}>See my work</a>
           <a className="button ghost" href={links.resumePdf} download><Icon name="resume" /> Download résumé (PDF)</a>
         </div>
+        <ul className="hero-profiles" aria-label="Profiles">
+          <li><a href={links.linkedin}><Icon name="linkedin" /> LinkedIn</a></li>
+          <li><a href={links.github}><Icon name="github" /> GitHub</a></li>
+        </ul>
       </div>
       <div className="photo-slot">
         {person.photo
