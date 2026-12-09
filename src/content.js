@@ -73,7 +73,7 @@ export const projects = [
     id: 'fixwise',
     title: 'FixWise',
     subtitle: 'Car repair help for first-time owners',
-    kind: 'Group project · team of 4',
+    kind: 'Group project',
     status: 'In progress',
     statusTone: 'progress',
     summary: 'Helps a new car owner decide whether to approve a repair quote.',
@@ -86,7 +86,7 @@ export const projects = [
     ],
     moreLinks: [],
     sections: [
-      { h: 'The customer', p: 'A first-time car owner looking at a $780 brake quote: is it urgent, is it fair, what should they ask?' },
+      { h: 'The customer', p: 'A first-time car owner deciding whether to approve a front-brake quote of about $780: is it urgent, is it fair, what should they ask?' },
       { h: 'Where we are', p: 'Research is done. We compared RepairPal, YourMechanic and NHTSA Recalls. Next is building two versions.' },
       { h: 'My part', pending: 'Coming soon. I’m building my second version and will add what I built and a teammate’s change I checked.' },
     ],
