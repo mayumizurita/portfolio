@@ -1,4 +1,4 @@
-import { person, links, projects, resume, about } from './content.js';
+import { person, links, projects, resume, about, skills } from './content.js';
 
 const icons = {
   linkedin: <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.95 1.32-1.95 2.7V21h-4z" />,
@@ -45,7 +45,7 @@ export function Hero({ workHref }) {
         <p className="lead">{person.intro}</p>
         <div className="actions">
           <a className="button" href={workHref}>See my work</a>
-          <a className="button ghost" href={links.resumePdf}><Icon name="resume" /> Résumé</a>
+          <a className="button ghost" href={links.resumePdf} download><Icon name="resume" /> Download résumé (PDF)</a>
         </div>
       </div>
       <div className="photo-slot">
@@ -58,7 +58,33 @@ export function Hero({ workHref }) {
 }
 
 export function Status({ project }) {
-  return <span className={`status ${project.statusTone}`}>{project.status}</span>;
+  return <span className={`badge ${project.statusTone}`}>{project.status}</span>;
+}
+
+export function Tags({ project }) {
+  return <ul className="tags" aria-label="Who did what">{project.tags.map((t) => <li key={t}>{t}</li>)}</ul>;
+}
+
+export function ProjectButtons({ project }) {
+  return (
+    <div className="project-buttons">
+      {project.live
+        ? <a className="button small" href={project.live}>Live site</a>
+        : <span className="button small disabled" aria-disabled="true">Live site coming soon</span>}
+      <a className="button small ghost" href={project.code}><Icon name="github" /> View code</a>
+    </div>
+  );
+}
+
+export function Skills() {
+  return (
+    <section className="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title" className="label-heading">Tools I’ve used</h2>
+      <p>{skills.tools.join(' · ')}</p>
+      <h2 className="label-heading">Strengths</h2>
+      <p>{skills.strengths.join(' · ')}</p>
+    </section>
+  );
 }
 
 // A component: one project row design reused for every project.
@@ -69,14 +95,13 @@ export function ProjectRow({ project, href, flip }) {
         <img src={project.image.src} alt="" loading="lazy" />
       </a>
       <div className="project-text">
-        <p className="meta">{project.kind} · <Status project={project} /></p>
+        <p className="meta">{project.kind} <Status project={project} /></p>
         <h3>{href ? <a href={href}>{project.title}</a> : project.title}</h3>
         <p className="subtitle">{project.subtitle}</p>
         <p>{project.summary}</p>
-        <ul className="link-row">
-          {href && <li><a className="strong" href={href}>Read the case study</a></li>}
-          {project.links.map((l) => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}
-        </ul>
+        <Tags project={project} />
+        <ProjectButtons project={project} />
+        {href && <p className="case-link"><a className="strong" href={href}>Read the case study →</a></p>}
       </div>
     </article>
   );
@@ -129,12 +154,14 @@ export function CaseStudy({ project, headingLevel = 1 }) {
   return (
     <article className="case" aria-labelledby={`${project.id}-title`}>
       <header className="case-head">
-        <p className="meta">{project.kind} · <Status project={project} /></p>
+        <p className="meta">{project.kind} <Status project={project} /></p>
         <H id={`${project.id}-title`}>{project.title}</H>
         <p className="subtitle big">{project.subtitle}</p>
-        <ul className="link-row">
-          {[...project.links, ...project.moreLinks].map((l) => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}
-        </ul>
+        <Tags project={project} />
+        <ProjectButtons project={project} />
+        {project.moreLinks.length > 0 && (
+          <ul className="link-row">{project.moreLinks.map((l) => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}</ul>
+        )}
       </header>
       <img className="case-hero" src={project.image.src} alt={project.image.alt} loading="lazy" />
       {project.sections.map((s) => (
@@ -202,15 +229,19 @@ export function Footer({ other }) {
   return (
     <footer className="site-footer">
       <div className="wrap footer-row">
+        <p className="footer-name">© {new Date().getFullYear()} {person.name}</p>
+        <ul className="footer-icons" aria-label="Profiles">
+          <li><a href={links.linkedin} aria-label="LinkedIn"><Icon name="linkedin" /></a></li>
+          <li><a href={links.github} aria-label="GitHub"><Icon name="github" /></a></li>
+        </ul>
+      </div>
+      <div className="wrap footer-fine">
         <ul className="link-row small">
           <li><a href={links.portfolioRepo}>Portfolio code</a></li>
-          <li><a href="https://github.com/mayumizurita/is117brand_studio">T-shirt store code</a></li>
-          <li><a href="https://github.com/mayumizurita/fixwise-car-repair-research">FixWise code</a></li>
           <li><a href={links.buildRecord}>Process notes</a></li>
           <li><a href={links.resumePdf}>Résumé (PDF)</a></li>
         </ul>
-        <p className="muted">Course projects for IS117 at NJIT, not employment. Built with React; Claude (AI) helped write the code from my plan.</p>
-        <p className="muted">{other}</p>
+        <p className="muted">Course projects for IS117 at NJIT. Built with React; Claude (AI) helped write the code from my plan. {other}</p>
       </div>
     </footer>
   );

@@ -2,7 +2,7 @@
 // Project case studies open as their own pages, like Version B.
 import { useEffect, useState } from 'react';
 import { projects } from './content.js';
-import { SkipLink, Header, Hero, Work, About, CaseStudy, Resume, Contact, Footer } from './components.jsx';
+import { SkipLink, Header, Hero, Skills, Work, About, CaseStudy, Resume, Contact, Footer } from './components.jsx';
 
 const caseIds = ['tshirt', 'fixwise'];
 
@@ -48,7 +48,7 @@ export default function LayoutA() {
           </>
         ) : (
           <>
-            <div id="top"><Hero workHref="#work" /></div>
+            <div id="top"><Hero workHref="#work" /><Skills /></div>
             <div id="work"><Work hrefFor={(p) => (caseIds.includes(p.id) ? `#/${p.id}` : null)} /></div>
             <div id="about"><About /></div>
             <div id="resume" className="divider"><Resume headingLevel={2} /></div>

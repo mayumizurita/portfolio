@@ -56,6 +56,18 @@ for (const [v, path] of Object.entries(versions)) {
   const ct = await page.locator('#contact-title').innerText();
   rec(v, 'Get in touch section links to LinkedIn and GitHub issues', ct === 'Get in touch.' && (await page.locator('.contact a[href*="linkedin.com"]').count()) === 1 && (await page.locator('.contact a[href$="/issues/new"]').count()) === 1);
 
+  await page.goto(base + path);
+  const cards = page.locator('.project-row');
+  const n = await cards.count();
+  let ok = n === 3;
+  for (let i = 0; i < n; i++) {
+    const c = cards.nth(i);
+    ok = ok && (await c.getByRole('link', { name: 'View code' }).count()) === 1 && (await c.locator('.badge').count()) === 1 && (await c.locator('.tags li').count()) >= 2 && (await c.getByText(/Live site/).count()) === 1;
+  }
+  rec(v, 'Every project: status badge, who-did-what tags, Live site and View code', ok);
+  rec(v, 'Hero has Download résumé (PDF); skills strip shown', (await page.getByRole('link', { name: /Download résumé \(PDF\)/ }).count()) === 1 && /Tools I’ve used/i.test(await page.locator('.skills').innerText()));
+  rec(v, 'Footer: name, year, LinkedIn and GitHub icons', /© 2026 Mayumi Zurita/.test(await page.locator('footer').innerText()) && (await page.locator('footer [aria-label="LinkedIn"]').count()) === 1 && (await page.locator('footer [aria-label="GitHub"]').count()) === 1);
+
   // Required links present.
   await page.goto(base + path);
   const hrefs = await page.$$eval('a', (as) => as.map((a) => a.href));
@@ -92,7 +104,7 @@ for (const [v, path] of Object.entries(versions)) {
   rec(v, 'Phone: name and intro on first screen', firstScreen);
   await phone.getByRole('link', { name: 'Read the case study' }).nth(1).click();
   await phone.waitForTimeout(300);
-  rec(v, 'Phone: FixWise code link visible in case study', await phone.getByRole('link', { name: /Current version \(repository\)/ }).first().isVisible());
+  rec(v, 'Phone: FixWise code link visible in case study', await phone.getByRole('link', { name: 'View code' }).first().isVisible());
   if (v === 'B') await phone.screenshot({ path: `${shots}/version-b-case-phone.png`, fullPage: false });
   await pctx.close();
 }

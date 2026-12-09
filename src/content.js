@@ -34,6 +34,9 @@ export const projects = [
     statusTone: 'done',
     summary: 'Pick a size, check the total and place a demo order that is still there after a reload.',
     image: { src: `${base}img/cottonfold-a.jpg`, alt: 'Cotton Fold store home page with a soft morning-light photo and the headline “Plain white, made for every day.”' },
+    live: 'https://mayumizurita.github.io/is117brand_studio/',
+    code: 'https://github.com/mayumizurita/is117brand_studio',
+    tags: ['Designed and tested by me', 'Code helped by AI'],
     links: [
       { label: 'Live store', href: 'https://mayumizurita.github.io/is117brand_studio/' },
       { label: 'Code', href: 'https://github.com/mayumizurita/is117brand_studio' },
@@ -75,6 +78,9 @@ export const projects = [
     statusTone: 'progress',
     summary: 'Helps a new car owner decide whether to approve a repair quote.',
     image: { src: `${base}img/fixwise.jpg`, alt: 'FixWise research site: a sample $760 brake quote with each line explained and marked by urgency.' },
+    live: null,
+    code: 'https://github.com/mayumizurita/fixwise-car-repair-research',
+    tags: ['Team project', 'My part: coming soon'],
     links: [
       { label: 'Current version (repository)', href: 'https://github.com/mayumizurita/fixwise-car-repair-research' },
     ],
@@ -94,6 +100,9 @@ export const projects = [
     statusTone: 'done',
     summary: 'Seven real job postings compared, plus the plan and build notes for this site.',
     image: { src: `${base}img/research.jpg`, alt: 'Forward Deployed Engineer research site home page.' },
+    live: 'https://mayumizurita.github.io/forward-deployed-engineer-research/',
+    code: 'https://github.com/mayumizurita/forward-deployed-engineer-research',
+    tags: ['Researched by me', 'Organized with AI'],
     links: [
       { label: 'Research site', href: 'https://mayumizurita.github.io/forward-deployed-engineer-research/' },
       { label: 'Code', href: 'https://github.com/mayumizurita/forward-deployed-engineer-research' },
@@ -102,6 +111,12 @@ export const projects = [
     sections: [],
   },
 ];
+
+// Only tools and skills actually used in my work or listed on my résumé.
+export const skills = {
+  tools: ['GitHub', 'GitHub Pages', 'Claude', 'ChatGPT', 'Google Sheets', 'Instagram', 'TikTok'],
+  strengths: ['Customer service', 'Content strategy', 'Social media analytics', 'Team collaboration'],
+};
 
 export const about = {
   paragraphs: [

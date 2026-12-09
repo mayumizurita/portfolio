@@ -1,7 +1,7 @@
 // Version B: home page plus a separate page for each project (preferred).
 import { useEffect, useState } from 'react';
 import { projects } from './content.js';
-import { SkipLink, Header, Hero, Work, About, CaseStudy, Resume, Contact, Footer } from './components.jsx';
+import { SkipLink, Header, Hero, Skills, Work, About, CaseStudy, Resume, Contact, Footer } from './components.jsx';
 
 const pages = ['about', 'projects', 'tshirt', 'fixwise', 'resume'];
 
@@ -43,7 +43,7 @@ export default function LayoutB() {
       <SkipLink />
       <Header nav={nav} />
       <main id="main" tabIndex={-1} className="wrap">
-        {route === 'home' && (<><Hero workHref="#/projects" /><div id="work"><Work hrefFor={hrefFor} /></div><About /><Contact /></>)}
+        {route === 'home' && (<><Hero workHref="#/projects" /><Skills /><div id="work"><Work hrefFor={hrefFor} /></div><About /><Contact /></>)}
         {route === 'projects' && <div className="page-top"><Work hrefFor={hrefFor} headingLevel={1} title="Projects" /></div>}
         {route === 'about' && (<><About headingLevel={1} /><Contact /></>)}
         {(route === 'tshirt' || route === 'fixwise') && (<><CaseStudy project={byId(route)} /><p className="back"><a href="#/projects">← All projects</a></p></>)}
