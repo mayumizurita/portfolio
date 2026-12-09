@@ -123,7 +123,7 @@ export const about = {
     'I like learning how a business runs, then building something that makes the work easier.',
     'At House of K-Beauty I run social media and help customers on the sales floor, so I’m used to reading numbers and listening to people.',
   ],
-  image: { src: `${base}img/white-tee.webp`, alt: 'A white T-shirt on a wooden hanger, an AI-generated concept image from my Cotton Fold store.', caption: 'From my Cotton Fold store (AI concept image)' },
+  image: { src: `${base}img/mayumi-kbeauty.webp`, alt: 'Mayumi Zurita at work, standing in front of the House of K-Beauty store.', caption: 'At House of K-Beauty, where I work' },
 };
 
 export const resume = {

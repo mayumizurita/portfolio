@@ -45,7 +45,7 @@ export default function LayoutB() {
       <main id="main" tabIndex={-1} className="wrap">
         {route === 'home' && (<><Hero workHref="#/projects" /><Skills /><div id="work"><Work hrefFor={hrefFor} /></div><About /><Contact /></>)}
         {route === 'projects' && <div className="page-top"><Work hrefFor={hrefFor} headingLevel={1} title="Projects" /></div>}
-        {route === 'about' && (<><About headingLevel={1} /><Contact /></>)}
+        {route === 'about' && (<><div className="page-top"><About headingLevel={1} /></div><Contact /></>)}
         {(route === 'tshirt' || route === 'fixwise') && (<><CaseStudy project={byId(route)} /><p className="back"><a href="#/projects">← All projects</a></p></>)}
         {route === 'resume' && <Resume />}
       </main>
