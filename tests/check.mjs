@@ -31,7 +31,7 @@ for (const [v, path] of Object.entries(versions)) {
   // Find T-shirt case study, FixWise contribution and résumé from the home page.
   await page.getByRole('link', { name: 'Read the case study' }).first().click();
   await page.waitForTimeout(300);
-  rec(v, 'T-shirt case study reachable in 1 click', /My part/i.test(await page.locator('main').innerText()));
+  rec(v, 'T-shirt case study opens as its own page', /My part/i.test(await page.locator('main').innerText()) && !(await page.locator('#work-title').count()));
   await page.goto(base + path);
   await page.getByRole('link', { name: 'Read the case study' }).nth(1).click();
   await page.waitForTimeout(300);
