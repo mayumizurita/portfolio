@@ -42,6 +42,16 @@ for (const [v, path] of Object.entries(versions)) {
   await page.waitForTimeout(300);
   rec(v, 'Résumé reachable from navigation; no phone or email', /Work experience/i.test(await page.locator('main').innerText()) && !/201-687|@gmail/.test(await page.content()));
 
+  if (v === 'B') {
+    await page.goto(base + path);
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Projects' }).click();
+    await page.waitForTimeout(300);
+    const h1 = await page.locator('h1').innerText();
+    await page.getByRole('link', { name: 'Read the case study' }).nth(1).click();
+    await page.waitForTimeout(300);
+    rec(v, 'Header Projects opens a projects page; FixWise opens from it', h1 === 'Projects' && /FixWise/.test(await page.locator('h1').innerText()));
+  }
+
   // Required links present.
   await page.goto(base + path);
   const hrefs = await page.$$eval('a', (as) => as.map((a) => a.href));

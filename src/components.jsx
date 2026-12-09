@@ -82,10 +82,12 @@ export function ProjectRow({ project, href, flip }) {
   );
 }
 
-export function Work({ hrefFor }) {
+export function Work({ hrefFor, headingLevel = 2, title = 'Selected work' }) {
+  const H = `h${headingLevel}`;
   return (
     <section className="section" aria-labelledby="work-title">
-      <h2 id="work-title">Selected work</h2>
+      <H id="work-title">{title}</H>
+      {headingLevel === 1 && <p className="lead page-intro">Choose a project to see who it was for, what I built and how I checked it.</p>}
       {projects.map((p, i) => <ProjectRow key={p.id} project={p} href={hrefFor(p)} flip={i % 2 === 1} />)}
     </section>
   );
