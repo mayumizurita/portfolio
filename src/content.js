@@ -88,7 +88,7 @@ export const projects = [
     moreLinks: [
       { label: 'Version A: step by step', href: 'https://mayumizurita.github.io/fixwise-car-repair-research/version-a.html' },
       { label: 'Version B: one page', href: 'https://mayumizurita.github.io/fixwise-car-repair-research/version-b.html' },
-      { label: 'Team product: AutoClarity', href: 'https://jit380.github.io/autoclarity-research/' },
+      { label: 'Team product: AutoClarity', href: 'https://jit380.github.io/autoclarity/index.html' },
     ],
     sections: [
       { h: 'The customer', p: 'A first-time car owner deciding whether to approve a front-brake quote of about $780: is it urgent, is it fair, what should they ask?' },
