@@ -65,6 +65,7 @@ for (const [v, path] of Object.entries(versions)) {
     ok = ok && (await c.getByRole('link', { name: 'View code' }).count()) === 1 && (await c.locator('.badge').count()) === 1 && (await c.locator('.tags li').count()) >= 2 && (await c.getByText(/Live site/).count()) === 1;
   }
   rec(v, 'Every project: status badge, who-did-what tags, Live site and View code', ok);
+  rec(v, 'Hero shows target role and links to this site’s code', /Forward Deployed Engineer intern at Pace/.test(await page.locator('.hero').innerText()) && (await page.locator('.hero-profiles a[href="https://github.com/mayumizurita/portfolio"]').count()) === 1);
   rec(v, 'Hero has LinkedIn and GitHub links', (await page.locator('.hero-profiles a[href*="linkedin.com"]').count()) === 1 && (await page.locator('.hero-profiles a[href="https://github.com/mayumizurita"]').count()) === 1);
   rec(v, 'Hero has Download résumé (PDF); skills strip shown', (await page.getByRole('link', { name: /Download résumé \(PDF\)/ }).count()) === 1 && /Tools I’ve used/i.test(await page.locator('.skills').innerText()));
   rec(v, 'Footer: name, year, LinkedIn and GitHub icons', /© 2026 Mayumi Zurita/.test(await page.locator('footer').innerText()) && (await page.locator('footer [aria-label="LinkedIn"]').count()) === 1 && (await page.locator('footer [aria-label="GitHub"]').count()) === 1);

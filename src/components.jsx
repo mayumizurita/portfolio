@@ -43,6 +43,7 @@ export function Hero({ workHref }) {
         <p className="eyebrow">{person.tagline}</p>
         <h1 id="hero-title">{person.name}</h1>
         <p className="lead">{person.intro}</p>
+        <p className="target-line"><span className="label">Target role</span><a href={person.target.url}>{person.target.role}</a></p>
         <div className="actions">
           <a className="button" href={workHref}>See my work</a>
           <a className="button ghost" href={links.resumePdf} download><Icon name="resume" /> Download résumé (PDF)</a>
@@ -50,6 +51,7 @@ export function Hero({ workHref }) {
         <ul className="hero-profiles" aria-label="Profiles">
           <li><a href={links.linkedin}><Icon name="linkedin" /> LinkedIn</a></li>
           <li><a href={links.github}><Icon name="github" /> GitHub</a></li>
+          <li><a href={links.portfolioRepo}><Icon name="github" /> This site’s code</a></li>
         </ul>
       </div>
       <div className="photo-slot">
