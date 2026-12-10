@@ -111,7 +111,7 @@ export const projects = [
           { label: 'Check the full ZIP code before showing shop links', href: 'https://github.com/Jit380/autoclarity/pull/17' },
         ],
       },
-      { h: 'Where we are', p: 'The team chose Jit’s AutoClarity as the shared product. I retested the fixes to source dates, phone layout and the $164 demo estimate, and they held up. Our outside-student test is still open.' },
+      { h: 'Where we are', p: 'The team chose Jit’s AutoClarity as the shared product. It looked more complete, and its parts explorer works like my car picture but goes much deeper into what to select for your car. From FixWise, I’d keep the “No quote yet” path and the urgency tags for first-time owners. I retested Jit’s fixes to source dates, phone layout and the $164 demo estimate, and they held up. Our outside-student test is still open.' },
     ],
   },
   {
