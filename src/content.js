@@ -119,24 +119,28 @@ export const projects = [
       },
       {
         h: 'My part',
-        me: ['Built my own FixWise: home page plus both versions', 'Quote and no-quote paths, 15 repairs, saved checks, dark mode', 'Retested a teammate’s fixes on AutoClarity, our team’s shared product, and 3 merged fixes of my own'],
+        me: ['Built my own FixWise: home page plus both versions', 'Quote and no-quote paths, 15 repairs, saved checks, dark mode', 'Retested Jit’s fixes on AutoClarity and made 3 fixes Jit merged'],
         ai: ['Claude wrote most of the code from my decisions'],
-        linksIntro: 'My fixes for AutoClarity (merged by Jit):',
+      },
+      {
+        h: 'My contributions to AutoClarity',
+        p: 'AutoClarity is Jit’s site and our team’s shared product. I retested Jit’s fixes and fixed three issues myself.',
         links: [
-          { label: 'Ask before clearing the saved estimate', href: 'https://github.com/Jit380/autoclarity/pull/15' },
-          { label: 'Keep keyboard focus when retrying a failed load', href: 'https://github.com/Jit380/autoclarity/pull/16' },
-          { label: 'Check the full ZIP code before showing shop links', href: 'https://github.com/Jit380/autoclarity/pull/17' },
+          { label: 'Ask before clearing the saved estimate (PR #15)', href: 'https://github.com/Jit380/autoclarity/pull/15' },
+          { label: 'Keep keyboard focus after a failed load (PR #16)', href: 'https://github.com/Jit380/autoclarity/pull/16' },
+          { label: 'Check the full ZIP code before showing shops (PR #17)', href: 'https://github.com/Jit380/autoclarity/pull/17' },
+          { label: 'Retest: source dates (#2)', href: 'https://github.com/Jit380/autoclarity-research/issues/2' },
+          { label: 'Retest: dashboard vs. guided on a phone (#4)', href: 'https://github.com/Jit380/autoclarity-research/issues/4' },
+          { label: 'Retest: eight feature decisions (#5)', href: 'https://github.com/Jit380/autoclarity-research/issues/5' },
+          { label: 'Plan review and retest (#11)', href: 'https://github.com/Jit380/autoclarity-research/issues/11' },
         ],
       },
       {
         h: 'Peer review',
-        p: 'Jit and I reviewed each other’s work in GitHub issues. I retested Jit’s fixes on AutoClarity, then fixed three issues Jit opened.',
+        p: 'Jit explained my FixWise plan back to me and suggested making a published price range clearly different from a real quote. The team then compared both sites and picked AutoClarity.',
         links: [
+          { label: 'Jit’s FixWise plan check (#2)', href: 'https://github.com/mayumizurita/fixwise-car-repair-research/issues/2' },
           { label: 'Group decision: final website selection (#20)', href: 'https://github.com/Jit380/autoclarity-research/issues/20' },
-          { label: 'My retest: source dates (#2)', href: 'https://github.com/Jit380/autoclarity-research/issues/2' },
-          { label: 'My retest: dashboard vs. guided (#4)', href: 'https://github.com/Jit380/autoclarity-research/issues/4' },
-          { label: 'My retest: eight feature decisions (#5)', href: 'https://github.com/Jit380/autoclarity-research/issues/5' },
-          { label: 'My plan review and retest (#11)', href: 'https://github.com/Jit380/autoclarity-research/issues/11' },
         ],
       },
       {
