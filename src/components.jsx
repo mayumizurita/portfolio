@@ -49,10 +49,10 @@ export function Hero({ workHref }) {
           <a className="button ghost" href={links.resumePdf} download><Icon name="resume" /> Download résumé (PDF)</a>
         </div>
         <ul className="hero-profiles" aria-label="Profiles">
-          <li><a href={links.linkedin}><Icon name="linkedin" /> LinkedIn</a></li>
-          <li><a href={links.github}><Icon name="github" /> GitHub</a></li>
-          <li><a href={links.portfolioRepo}><Icon name="github" /> This site’s code</a></li>
+          <li><a className="profile-pill" href={links.linkedin}><Icon name="linkedin" /> Connect on LinkedIn</a></li>
+          <li><a className="profile-pill" href={links.github}><Icon name="github" /> See my GitHub</a></li>
         </ul>
+        <p className="site-code">Curious how this site was built? <a href={links.portfolioRepo}>See this site’s code</a></p>
       </div>
       <div className="photo-slot">
         {person.photo
