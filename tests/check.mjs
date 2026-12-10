@@ -36,7 +36,7 @@ for (const [v, path] of Object.entries(versions)) {
   await page.getByRole('link', { name: 'Read the case study' }).nth(1).click();
   await page.waitForTimeout(300);
   const fw = await page.locator('main').innerText();
-  rec(v, 'FixWise labeled in progress, shows my part and live site', /In progress/.test(fw) && /15 repairs/.test(fw) && !/coming soon/i.test(fw) && (await page.locator('main a[href="https://mayumizurita.github.io/fixwise-car-repair-research/"]').count()) > 0);
+  rec(v, 'FixWise labeled finished, shows my part and live site', /Finished/i.test(fw) && /15 repairs/.test(fw) && !/coming soon/i.test(fw) && (await page.locator('main a[href="https://mayumizurita.github.io/fixwise-car-repair-research/"]').count()) > 0);
   await page.goto(base + path);
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Résumé' }).click();
   await page.waitForTimeout(300);
