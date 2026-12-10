@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { projects } from './content.js';
 import { SkipLink, Header, Hero, Skills, Work, About, CaseStudy, Resume, Contact, Footer } from './components.jsx';
 
-const caseIds = ['tshirt', 'fixwise'];
+const caseIds = projects.filter((p) => p.sections.length > 0).map((p) => p.id);
 
 function readCase() {
   const r = window.location.hash.replace(/^#\//, '');

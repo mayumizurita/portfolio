@@ -59,12 +59,22 @@ for (const [v, path] of Object.entries(versions)) {
   await page.goto(base + path);
   const cards = page.locator('.project-row');
   const n = await cards.count();
-  let ok = n === 3;
+  let ok = n === 4;
   for (let i = 0; i < n; i++) {
     const c = cards.nth(i);
     ok = ok && (await c.getByRole('link', { name: 'View code' }).count()) === 1 && (await c.locator('.badge').count()) === 1 && (await c.locator('.tags li').count()) >= 2 && (await c.getByText(/Live site/).count()) === 1;
   }
   rec(v, 'Every project: status badge, who-did-what tags, Live site and View code', ok);
+  for (const id of ['tshirt', 'fixwise', 'portfolio']) {
+    await page.goto(base + path + '#/' + id);
+    await page.waitForTimeout(300);
+    const m = page.locator('main');
+    const t = await m.innerText();
+    const issues = await m.locator('a[href*="/issues/"]').count();
+    rec(v, `${id} article: what I built, peer review issues, what changed, live and code`, /Peer review/i.test(t) && /What changed/i.test(t) && issues > 0 && (await m.getByRole('link', { name: 'View code' }).count()) === 1 && (await m.getByRole('link', { name: 'Live site' }).count()) >= 1);
+  }
+  await page.goto(base + path);
+  await page.waitForTimeout(300);
   rec(v, 'Hero shows target role and links to this site’s code', /Forward Deployed Engineer intern at Pace/.test(await page.locator('.hero').innerText()) && (await page.locator('.hero-profiles a[href="https://github.com/mayumizurita/portfolio"]').count()) === 1);
   rec(v, 'Hero has LinkedIn and GitHub links', (await page.locator('.hero-profiles a[href*="linkedin.com"]').count()) === 1 && (await page.locator('.hero-profiles a[href="https://github.com/mayumizurita"]').count()) === 1);
   rec(v, 'Hero has Download résumé (PDF); skills strip shown', (await page.getByRole('link', { name: /Download résumé \(PDF\)/ }).count()) === 1 && /Tools I’ve used/i.test(await page.locator('.skills').innerText()));

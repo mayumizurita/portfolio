@@ -66,7 +66,24 @@ export const projects = [
         p: 'Demo order CF-20261207-YVG3 ($56.00) was still listed after a reload. 34 automated checks pass in both versions.',
         image: { src: `${base}img/cottonfold-reload.jpg`, alt: 'Order history after a reload, listing a demo order reference and total.' },
       },
-      { h: 'What changed', p: 'After feedback, all sizes fit on one row and fit notes are always visible. Next: real garment measurements.' },
+      {
+        h: 'Peer review',
+        p: 'My classmate Jit reviewed the plan and tried buying the shirt in both versions, without help.',
+        links: [
+          { label: 'Issue #9: plan review (saved orders)', href: 'https://github.com/mayumizurita/is117brand_studio/issues/9' },
+          { label: 'Issue #13: Version B review', href: 'https://github.com/mayumizurita/is117brand_studio/issues/13' },
+          { label: 'Issue #14: both versions, prefers A', href: 'https://github.com/mayumizurita/is117brand_studio/issues/14' },
+          { label: 'Issue #19: retry after my changes', href: 'https://github.com/mayumizurita/is117brand_studio/issues/19' },
+        ],
+      },
+      {
+        h: 'What changed',
+        p: 'All five sizes now sit on one row and fit and care notes are always visible (PR #18). Clearing order history asks first, and a note says orders are saved only in this browser (PR #12). I launched Version A, the one Jit preferred. On the retry, Jit’s order CF-20261209-PTGY ($28.00) matched after a reload. Next: link the confirmation to the order history.',
+        links: [
+          { label: 'PR #18: sizes and fit notes', href: 'https://github.com/mayumizurita/is117brand_studio/pull/18' },
+          { label: 'PR #12: confirm before clearing history', href: 'https://github.com/mayumizurita/is117brand_studio/pull/12' },
+        ],
+      },
     ],
   },
   {
@@ -111,7 +128,67 @@ export const projects = [
           { label: 'Check the full ZIP code before showing shop links', href: 'https://github.com/Jit380/autoclarity/pull/17' },
         ],
       },
+      {
+        h: 'Peer review',
+        p: 'Jit and I reviewed each other’s work in GitHub issues. I retested Jit’s fixes on AutoClarity, then fixed three issues Jit opened.',
+        links: [
+          { label: 'Group decision: final website selection (#20)', href: 'https://github.com/Jit380/autoclarity-research/issues/20' },
+          { label: 'My retest: source dates (#2)', href: 'https://github.com/Jit380/autoclarity-research/issues/2' },
+          { label: 'My retest: dashboard vs. guided (#4)', href: 'https://github.com/Jit380/autoclarity-research/issues/4' },
+          { label: 'My retest: eight feature decisions (#5)', href: 'https://github.com/Jit380/autoclarity-research/issues/5' },
+          { label: 'My plan review and retest (#11)', href: 'https://github.com/Jit380/autoclarity-research/issues/11' },
+        ],
+      },
+      {
+        h: 'What changed',
+        p: 'After my retests, Jit’s fixes held up: the brake source note, quote fields on a phone, the braking handoff and the $164 saved summary. Then I opened fixes for three AutoClarity issues: ask before clearing a saved estimate, keep keyboard focus after a failed load, and check the full ZIP code.',
+      },
       { h: 'Where we are', p: 'The team chose Jit’s AutoClarity as the shared product. It looked more complete, and its parts explorer works like my car picture but goes much deeper into what to select for your car. From FixWise, I’d keep the “No quote yet” path and the urgency tags for first-time owners. I retested Jit’s fixes to source dates, phone layout and the $164 demo estimate, and they held up. Our outside-student test is still open.' },
+    ],
+  },
+  {
+    id: 'portfolio',
+    title: 'This portfolio',
+    subtitle: 'A portfolio for a Forward Deployed Engineer internship',
+    kind: 'Individual project',
+    status: 'Finished',
+    statusTone: 'done',
+    summary: 'Shows a recruiter my projects, my part in each, my résumé and how to reach me.',
+    image: { src: `${base}img/portfolio-b.jpg`, alt: 'This portfolio’s home page: my name, intro, target role, résumé button and photo.' },
+    live: 'https://mayumizurita.github.io/portfolio/',
+    code: 'https://github.com/mayumizurita/portfolio',
+    tags: ['Designed and tested by me', 'Code helped by AI'],
+    links: [
+      { label: 'Live site', href: 'https://mayumizurita.github.io/portfolio/' },
+      { label: 'Code', href: 'https://github.com/mayumizurita/portfolio' },
+    ],
+    moreLinks: [
+      { label: 'Version A: one page', href: 'https://mayumizurita.github.io/portfolio/one-page.html' },
+      { label: 'Build A/B record', href: 'https://mayumizurita.github.io/forward-deployed-engineer-research/build.html' },
+      { label: 'Improve record', href: 'https://mayumizurita.github.io/forward-deployed-engineer-research/improve.html' },
+    ],
+    sections: [
+      { h: 'The customer', p: 'A recruiter hiring a Forward Deployed Engineer intern at Pace, with a few minutes to see what I built, what was mine and how to reach me.' },
+      { h: 'What I built and why', p: 'A React site with a home page and a page for each project. Pace wants interns who work with customers to understand their operations, so each case study starts with the customer, then what I built and how I checked it.' },
+      { h: 'Two versions', p: 'Version A is one long page; Version B has a home page and separate pages. I chose B because separate pages keep each project organized and easy to explore, and the header gets a recruiter anywhere in one click.' },
+      {
+        h: 'My part',
+        me: ['Target role, three words, layout, colors and photos', 'Wrote the intro and chose every change', 'Ran the classmate test and reviewed Jit’s portfolio in return'],
+        ai: ['Claude wrote most of the code and the automated checks from my decisions'],
+      },
+      {
+        h: 'Peer review',
+        p: 'Jit did every task in both versions without help, but found my target role only in About and this site’s code only in the footer.',
+        links: [
+          { label: 'Issue #1: Jit’s review and retry', href: 'https://github.com/mayumizurita/portfolio/issues/1' },
+          { label: 'My review of Jit’s portfolio', href: 'https://github.com/Jit380/is117005-portfolio-research/issues/12' },
+        ],
+      },
+      {
+        h: 'What changed',
+        p: 'I moved my target role and a “This site’s code” link to the top of both versions. All automated checks still pass on both versions.',
+        links: [{ label: 'The change (commit 842c3df)', href: 'https://github.com/mayumizurita/portfolio/commit/842c3df' }],
+      },
     ],
   },
   {
