@@ -119,9 +119,9 @@ export const projects = [
       },
       {
         h: 'My part',
-        me: ['Built my own FixWise: home page plus both versions', 'Quote and no-quote paths, 15 repairs, saved checks, dark mode', 'Retested a teammate’s fixes on AutoClarity, our team’s shared product, and opened 3 fixes of my own'],
+        me: ['Built my own FixWise: home page plus both versions', 'Quote and no-quote paths, 15 repairs, saved checks, dark mode', 'Retested a teammate’s fixes on AutoClarity, our team’s shared product, and 3 merged fixes of my own'],
         ai: ['Claude wrote most of the code from my decisions'],
-        linksIntro: 'My fixes for AutoClarity (open pull requests, waiting for review):',
+        linksIntro: 'My fixes for AutoClarity (merged by Jit):',
         links: [
           { label: 'Ask before clearing the saved estimate', href: 'https://github.com/Jit380/autoclarity/pull/15' },
           { label: 'Keep keyboard focus when retrying a failed load', href: 'https://github.com/Jit380/autoclarity/pull/16' },
@@ -141,7 +141,7 @@ export const projects = [
       },
       {
         h: 'What changed',
-        p: 'After my retests, Jit’s fixes held up: the brake source note, quote fields on a phone, the braking handoff and the $164 saved summary. Then I opened fixes for three AutoClarity issues: ask before clearing a saved estimate, keep keyboard focus after a failed load, and check the full ZIP code.',
+        p: 'After my retests, Jit’s fixes held up: the brake source note, quote fields on a phone, the braking handoff and the $164 saved summary. Then I fixed three AutoClarity issues, and Jit merged all three: ask before clearing a saved estimate, keep keyboard focus after a failed load, and check the full ZIP code.',
       },
       { h: 'Where we are', p: 'The team chose Jit’s AutoClarity as the shared product. It looked more complete, and its parts explorer works like my car picture but goes much deeper into what to select for your car. From FixWise, I’d keep the “No quote yet” path and the urgency tags for first-time owners. I retested Jit’s fixes to source dates, phone layout and the $164 demo estimate, and they held up. Our outside-student test is still open.' },
     ],
@@ -186,7 +186,7 @@ export const projects = [
       },
       {
         h: 'What changed',
-        p: 'I moved my target role and a “This site’s code” link to the top of both versions. All automated checks still pass on both versions.',
+        p: 'I moved my target role and a “This site’s code” link to the top of both versions. On the retry, Jit said the target role is “much clearer” and the code link is easier to find. All automated checks still pass on both versions.',
         links: [{ label: 'The change (commit 842c3df)', href: 'https://github.com/mayumizurita/portfolio/commit/842c3df' }],
       },
     ],
