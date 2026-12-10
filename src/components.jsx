@@ -176,6 +176,12 @@ export function CaseStudy({ project, headingLevel = 1 }) {
           <div>
             {s.p && <p>{s.p}</p>}
             {s.me && <MeVsAi me={s.me} ai={s.ai} />}
+            {s.links && (
+              <>
+                {s.linksIntro && <p className="links-intro">{s.linksIntro}</p>}
+                <ul className="case-links">{s.links.map((l) => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}</ul>
+              </>
+            )}
             {s.pending && <p className="pending">{s.pending}</p>}
             {s.gallery && (
               <div className="gallery">{s.gallery.map((g) => (

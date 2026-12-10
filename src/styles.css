@@ -173,3 +173,7 @@ figcaption { font-size: 0.85rem; color: var(--gray); margin-top: 8px; }
   .skills { grid-template-columns: 1fr; gap: 2px; padding-bottom: 48px; }
   .skills p { margin-bottom: 12px; }
 }
+
+.links-intro { margin: 18px 0 6px; font-weight: 600; }
+.case-links { margin: 0; padding-left: 1.2em; }
+.case-links li { margin: 4px 0; }

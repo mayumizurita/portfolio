@@ -102,8 +102,14 @@ export const projects = [
       },
       {
         h: 'My part',
-        me: ['Built my own FixWise: home page plus both versions', 'Quote and no-quote paths, 15 repairs, saved checks, dark mode', 'Retested a teammate’s fixes on AutoClarity, our team’s shared product'],
+        me: ['Built my own FixWise: home page plus both versions', 'Quote and no-quote paths, 15 repairs, saved checks, dark mode', 'Retested a teammate’s fixes on AutoClarity, our team’s shared product, and opened 3 fixes of my own'],
         ai: ['Claude wrote most of the code from my decisions'],
+        linksIntro: 'My fixes for AutoClarity (open pull requests, waiting for review):',
+        links: [
+          { label: 'Ask before clearing the saved estimate', href: 'https://github.com/Jit380/autoclarity/pull/15' },
+          { label: 'Keep keyboard focus when retrying a failed load', href: 'https://github.com/Jit380/autoclarity/pull/16' },
+          { label: 'Check the full ZIP code before showing shop links', href: 'https://github.com/Jit380/autoclarity/pull/17' },
+        ],
       },
       { h: 'Where we are', p: 'The team chose Jit’s AutoClarity as the shared product. I retested the fixes to source dates, phone layout and the $164 demo estimate, and they held up. Our outside-student test is still open.' },
     ],
